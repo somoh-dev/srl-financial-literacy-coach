@@ -11,14 +11,33 @@ Built with React, Vite and Tailwind CSS. The only server code is one small funct
 
 ## Running the app
 
+Requires [Node.js](https://nodejs.org) 22.13 or later.
+
 ```bash
+git clone https://github.com/PersiskaPrinsen/srl-financial-literacy-coach.git
+cd srl-financial-literacy-coach
 npm install
 npm run dev
 ```
 
-To use Gemini, copy `.env.example` to `.env` and set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`). The key is only read on the server: the browser sends its requests to `/api/coach`, which adds the key and forwards them to Gemini. `npm run dev` serves `/api/coach` itself, so no separate server is needed. Never name the key `VITE_GEMINI_API_KEY`, because Vite puts every `VITE_` variable in the browser bundle.
+Then open the address shown in the terminal, usually http://localhost:5173.
 
-Without a key the coach runs in mock mode, which uses simple rule-based replies. The chat header has a toggle to switch between mock and Gemini. If Gemini is busy (HTTP 500/503) or hits its per-minute limit (429), the request is tried once more after a short wait (5 seconds, or the delay Gemini asks for, up to 20 seconds). If it still fails, or the daily quota is used up, the app falls back to a mock reply and shows the reason in the chat.
+### Mock mode (no API key needed)
+
+The app works right away without any setup. The coach then runs in mock mode, with simple rule-based replies instead of a real AI. The stories, quizzes, concept tracking and log export all work, but the Gemini button in the chat header is disabled.
+
+### Real AI replies with Gemini (optional)
+
+No API key is included in this repository, so you need your own:
+
+1. Create a key in [Google AI Studio](https://aistudio.google.com/apikey).
+2. Copy the example file: `cp .env.example .env`
+3. Set `GEMINI_API_KEY` in `.env`. `GEMINI_MODEL` is optional.
+4. Restart `npm run dev` and select **Gemini** in the chat header. The app always starts in mock mode, also after a reload.
+
+The key is only read on the server: the browser sends its requests to `/api/coach`, which adds the key and forwards them to Gemini. `npm run dev` serves `/api/coach` itself, so no separate server is needed. `.env` is ignored by git. Never name the key `VITE_GEMINI_API_KEY`, because Vite puts every `VITE_` variable in the browser bundle.
+
+If Gemini is busy (HTTP 500/503) or hits its per-minute limit (429), the request is tried once more after a short wait (5 seconds, or the delay Gemini asks for, up to 20 seconds). If it still fails, or the daily quota is used up, the app falls back to a mock reply and shows the reason in the chat.
 
 ## How it works
 
