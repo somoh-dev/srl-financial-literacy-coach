@@ -1,0 +1,107 @@
+/*
+  The bill activities (BillActivity.jsx): a bill or document under the line
+  the learner is reading. The --bill-accent colors are green for the phone
+  module and blue for the card module (data-art on .story-panel).
+*/
+
+/* On a step with a bill: smaller heading, and no footer hint so the bill gets the space */
+body.bill-lab [data-bill-step] .focus-heading {
+  min-height: 83px; padding-block: 9px;
+  grid-template-columns: minmax(0,1fr) 83px;
+}
+body.bill-lab [data-bill-step] .focus-title { margin-top: 3px; font-size: clamp(24px,2.2vw,37px); }
+body.bill-lab [data-bill-step] .focus-art { height: 66px; }
+body.bill-lab [data-bill-step] .focus-footer-note { visibility: hidden; }
+/* The paper itself, with a colored strip on top and the name and stamp in its header */
+.focus-feed .bill-activity { grid-column:1 / -1; margin-top:5px; }
+.bill-activity {
+  --bill-accent: #286254;
+  --bill-accent-soft: #dcebe1;
+  --bill-rule: #c3d1c9;
+  align-self: stretch; width: min(100%,570px); color: #233f37;
+}
+[data-art="card"] .bill-activity {
+  --bill-accent: #385e78;
+  --bill-accent-soft: #dce8f1;
+  --bill-rule: #c1cfd9;
+}
+.bill-task { margin: 0 0 12px; color: var(--ink); font-size: clamp(20px,1.8vw,27px); font-weight: 630; line-height: 1.15; letter-spacing: -.04em; }
+.bill-paper {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(13px,1.6vw,22px) clamp(16px,2vw,30px);
+  border: 1px solid var(--bill-rule); border-radius: 6px 6px 13px 4px;
+  background: #fffffa;
+  box-shadow: 1px 3px 0 -1px #eff4ef, 1px 4px 0 -1px var(--bill-rule), 0 8px 18px -14px #3a554e80;
+}
+.bill-paper::before { content:""; position:absolute; inset:0 0 auto; height:3px; background:var(--bill-accent); opacity:.72; }
+.bill-mast { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px 12px; padding-bottom:11px; border-bottom:1px dashed var(--bill-rule); color:#456057; }
+.bill-mast-label, .bill-label { font-size:11px; font-weight:650; letter-spacing:.075em; text-transform:uppercase; }
+.bill-stamp { color:var(--bill-accent); font: italic 15px/1.35 Georgia,serif; }
+/* Big amounts use the same serif font as the story title */
+.bill-face { padding: 18px 0 13px; }
+.bill-face-amount,.bill-calc-value,.bill-range-value,.bill-compare .bill-line-amount,.bill-allocation-total {
+  color:var(--bill-accent); font:500 clamp(29px,3vw,48px)/1.07 Georgia,serif; letter-spacing:-.055em; font-variant-numeric:lining-nums tabular-nums;
+}
+.bill-face-amount { margin: 3px 0 5px; font-size:clamp(43px,4.7vw,72px); }
+.bill-face-note,.bill-annotation { color:#40594f; font-size:14px; line-height:1.45; }
+/* "flip": the button turns the card, the face swings in a little */
+.bill-flip { display:inline-flex; gap:8px; align-items:center; padding:7px 12px; border-radius:8px; background:var(--bill-accent); color:white; font-size:13px; font-weight:650; }
+.bill-flip::before { content:'↶' / ''; font-size:19px; line-height:1; }
+.bill-paper[data-face="back"]::before { background:repeating-linear-gradient(90deg,var(--bill-accent) 0 10px, transparent 10px 15px); }
+@keyframes bill-turn { from { transform:perspective(450px) rotateY(-17deg); opacity:.6; } to { transform:perspective(450px) rotateY(0); opacity:1; } }
+@keyframes bill-unturn { from { transform:perspective(450px) rotateY(17deg); opacity:.6; } to { transform:perspective(450px) rotateY(0); opacity:1; } }
+.bill-paper[data-turned] .bill-face { transform-origin:left center; }
+.bill-paper[data-turned][data-face="back"] .bill-face { animation:bill-turn .24s ease-out; }
+.bill-paper[data-turned][data-face="front"] .bill-face { animation:bill-unturn .24s ease-out; }
+/* "lines", "compare" and "allocation": rows that can be picked */
+.bill-controls { display:grid; gap:4px; padding:11px 0 4px; }
+.bill-option { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 12px; align-items:center; min-height:43px; padding:7px 12px; border:1px solid var(--bill-rule); border-radius:7px; text-align:left; color:#2b453c; background:#fff; }
+.bill-option:hover,.bill-option:focus-visible { background:#f0f5f2; border-color:var(--bill-accent); }
+.bill-option[data-selected="true"] { border-color:var(--bill-accent); background:var(--bill-accent-soft); box-shadow:inset 3px 0 0 var(--bill-accent); }
+.bill-line-label { font-weight:560; font-size:15px; line-height:1.25; }
+.bill-line-amount { font-size:19px; font-weight:650; font-variant-numeric:tabular-nums; letter-spacing:-.035em; }
+.bill-total { display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:8px 12px 0; border-top:1px dashed var(--bill-rule); margin-top:7px; }
+.bill-annotation:not(:empty) { margin-top:9px; font-size:13px; }
+.bill-compare,.bill-allocation { grid-template-columns:1fr 1fr; gap:7px; }
+.bill-compare .bill-option,.bill-allocation .bill-option { display:flex; flex-direction:column; gap:5px; align-items:flex-start; justify-content:center; padding:13px 10px; }
+.bill-compare .bill-line-amount { font-size:clamp(24px,2.5vw,38px); }
+.bill-compare-detail { font-size:12px; color:#4b625c; line-height:1.35; }
+.bill-allocation-total { margin:14px 0 0; }
+.bill-allocation { grid-template-columns:2fr 1fr; }
+.bill-allocation .bill-option { border-top:5px solid var(--bill-accent); }
+.bill-allocation .bill-option + .bill-option { border-top-color:#bd9749; }
+/* "range": the slider (the track fills up to --bill-fill, set in BillActivity.jsx) and the two amounts under it */
+.bill-range-control { display:block; padding:14px 0 10px; cursor:pointer; }
+.bill-range-heading { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.bill-range-value { font-size:clamp(23px,2.2vw,35px); }
+.bill-slider { --bill-fill:0%; width:100%; min-height:32px; padding:0; margin-top:5px; cursor:pointer; accent-color:var(--bill-accent); appearance:none; background:transparent; }
+.bill-slider::-webkit-slider-runnable-track { height:7px; border-radius:8px; background:linear-gradient(to right,var(--bill-accent) 0 var(--bill-fill),#d6e0d9 var(--bill-fill) 100%); }
+.bill-slider::-webkit-slider-thumb { appearance:none; width:21px; height:21px; margin-top:-7px; border:2px solid var(--bill-accent); border-radius:50%; background:#fff; box-shadow:0 2px 3px #26463a29; }
+.bill-slider::-moz-range-track { height:7px; border-radius:8px; background:#d6e0d9; }
+.bill-slider::-moz-range-progress { height:7px; border-radius:8px; background:var(--bill-accent); }
+.bill-slider::-moz-range-thumb { width:18px; height:18px; background:white; border:2px solid var(--bill-accent); border-radius:50%; }
+.bill-pair { display:grid; grid-template-columns:1fr 1fr; border-top:1px dashed var(--bill-rule); }
+.bill-calc { padding:11px 8px 0 0; }
+.bill-calc + .bill-calc { padding-left:13px; border-left:1px dashed var(--bill-rule); }
+.bill-calc-value { margin:3px 0 0; font-size:clamp(23px,2.15vw,36px); }
+/* Low laptop screens and small phones */
+@media(max-height:700px) and (min-width:768px) {
+  body.bill-lab [data-bill-step] .focus-heading { min-height:64px; padding-block:4px; }
+  body.bill-lab [data-bill-step] .focus-art { height:52px; }
+  .bill-task { margin-bottom:8px; }
+  .bill-paper { padding-block:12px; }
+  .bill-face { padding-block:10px; }
+}
+@media(max-width:500px) {
+  body.bill-lab [data-bill-step] .focus-heading { min-height:69px; grid-template-columns:minmax(0,1fr) 66px; }
+  body.bill-lab [data-bill-step] .focus-art { height:55px; }
+  .bill-compare-detail { font-size:11px; }
+  .bill-compare .bill-line-label, .bill-allocation .bill-line-label { font-size:13px; }
+}
+@media(prefers-reduced-motion:reduce) { .bill-paper[data-turned][data-face] .bill-face { animation:none; } }
+/* "Reply to Bo" is only shown on phones, where the chat is far down the page */
+.bill-actions { display:flex; align-items:center; justify-content:space-between; }
+.bill-reply { display:none; }
+@media(max-width:767px) {
+  .bill-reply:not([hidden]) { display:inline-flex; min-height:34px; align-items:center; padding:4px 10px; margin-top:5px; border:1px solid var(--bill-rule); border-radius:999px; background:#fff; color:var(--bill-accent); font-size:12px; font-weight:620; }
+}

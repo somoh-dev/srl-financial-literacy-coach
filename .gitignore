@@ -1,0 +1,16 @@
+# Dependencies & build output
+node_modules
+dist
+dist-ssr
+
+# Environment variables (API key)
+.env
+.env.local
+.env.*.local
+
+# Logs & editor files
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea

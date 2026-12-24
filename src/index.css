@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+  The visual design. These files are not in a Tailwind layer, so they win
+  over Tailwind's utility classes. The order matters: later files build on
+  the earlier ones.
+*/
+@import "./styles/polish.css";
+@import "./styles/focus.css";
+@import "./styles/bill-activity.css";
+@import "./styles/quick-guide.css";
+@import "./styles/story-navigation.css";
+
+/*
+  Colors and animations for the Tailwind classes in the components (e.g.
+  bg-duo-green, animate-pop). polish.css and focus.css give the colors
+  calmer values on body.bill-lab.
+*/
+@theme {
+  --color-duo-green: #58cc02;
+  --color-duo-green-dark: #58a700;
+  --color-duo-yellow: #ffc800;
+
+  --animate-fade-in-up: fade-in-up 0.45s ease-out both;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-pop: pop 0.35s ease-out both;
+  --animate-flash: flash 3s ease-out forwards;
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes flash {
+    0% { opacity: 0; transform: translateY(4px); }
+    10% { opacity: 1; transform: translateY(0); }
+    75% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.9); opacity: 0; }
+    60% { transform: scale(1.04); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Pictures used by the CSS above. Vite copies them into the build and fixes the paths */
+body.bill-lab {
+  --bo-portrait: url("./assets/bo.webp");
+  --bo-guide-offer: url("./assets/bo-offer.webp");
+  --bo-guide-cheer: url("./assets/bo-cheer.webp");
+  --phone-art: url("./assets/phone.webp");
+  --card-art: url("./assets/card.webp");
+}
+
+/* Turn off animations for users who have asked for less motion in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

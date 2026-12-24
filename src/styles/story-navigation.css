@@ -1,0 +1,34 @@
+/* The Back button in the story footer, next to Continue */
+body.bill-lab main .story-footer button.story-back {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 6px;
+  min-height: 43px;
+  padding: 7px 10px;
+  margin-left: -6px;
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #35574e;
+  font-size: 14px;
+  font-weight: 630;
+}
+body.bill-lab main .story-footer button.story-back::before {
+  content: "←" / "";
+  font-weight: 500;
+}
+body.bill-lab main .story-footer button.story-back::after { content: none; }
+body.bill-lab main .story-footer button.story-back:enabled:hover {
+  background: #e6ede7;
+}
+body.bill-lab main .story-footer button.story-back:focus-visible {
+  outline: 2px solid #34735d;
+  outline-offset: 2px;
+}
+body.bill-lab main .story-footer button.story-back:disabled {
+  opacity: .46;
+  background: transparent;
+}
+body.bill-lab main .story-footer .story-continue { flex-shrink: 0; }

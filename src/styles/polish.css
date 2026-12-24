@@ -1,0 +1,85 @@
+/*
+  First layer of the visual design: softer colors and thinner lines for the
+  header panels, the question guide and the chat. focus.css is loaded after
+  this file and changes most of the layout, so a rule that is set again there
+  is not repeated here. Everything is limited to body.bill-lab (see index.html).
+*/
+
+/* Calmer versions of the Tailwind colors used in the components */
+body.bill-lab {
+  --color-duo-green-dark: #385f4d;
+  --color-duo-yellow: #a97931;
+  --color-slate-400: #62727e;
+  --color-slate-500: #526371;
+  --color-slate-600: #475b67;
+  --color-slate-200: #dce3e6;
+  --color-slate-50: #f7f9fa;
+  --studio-line: #dce4e7;
+  --studio-space: clamp(16px,1.55vw,28px);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+body.bill-lab button { -webkit-tap-highlight-color: transparent; }
+body.bill-lab main { border-right-width: 1px; }
+body.bill-lab aside { min-width: 0; }
+body.bill-lab main > header,
+body.bill-lab aside header {
+  border-bottom: 1px solid var(--studio-line);
+}
+
+/* Concepts panel: count, progress bar and term badges */
+body.bill-lab main header section.concepts-panel { align-self: start; }
+body.bill-lab main header h2 {
+  font-size: .79rem; font-weight: 680;
+  letter-spacing: 0; text-transform: none; color: #354c55;
+}
+body.bill-lab main header section.concepts-panel .concepts-count {
+  font-size: 1.08rem; line-height: 1.35; font-weight: 640; letter-spacing: -.025em;
+}
+body.bill-lab main header [role="progressbar"] { height: 5px; background: #dce6df; }
+body.bill-lab main header [role="progressbar"] > .progress-explored { background: #ceae66; }
+body.bill-lab main header .term-badge {
+  border-width: 1px; font-size: .74rem; font-weight: 570; line-height: 1.5;
+}
+body.bill-lab main header .term-badge[data-status="grey"] { background: #fff; color: #4b6061; border-color: #cad7d1; }
+body.bill-lab main header .term-badge[data-status="grey"]:hover { background: #e9f1ed; }
+
+/* Question guide panel: the three levels */
+body.bill-lab main header ol { gap: 3px; }
+body.bill-lab main header li {
+  border-left-width: 2px; border-radius: 5px; padding: 3px 6px;
+}
+body.bill-lab main header li:not([aria-current]) { background: transparent; }
+body.bill-lab main header li[aria-current="step"] { opacity: 1; }
+body.bill-lab main header li:not([aria-current])[data-dimmed] { opacity: .84; }
+body.bill-lab main header li :is(.level-number,.level-name,.level-verdict) { font-weight: 650; }
+body.bill-lab main header li .level-verdict { text-transform: none; letter-spacing: 0; }
+body.bill-lab main header li[data-level="1"] .level-number { background: #a8646b; }
+body.bill-lab main header li[data-level="1"] :is(.level-verdict,.level-current) { color: #9a5660; }
+body.bill-lab main header li[data-level="2"] :is(.level-verdict,.level-current) { color: #805c26; }
+body.bill-lab main header li :is(.level-current,.level-text) { padding-left: 1.3rem; }
+
+/* Side spacing of the story, the footer and the chat (focus.css overrides all but the chat form) */
+body.bill-lab main :is(.story-scroll,.story-footer),
+body.bill-lab aside :is(.chat-scroll,form) { padding-inline: var(--studio-space); }
+
+/* No shadows on the chat bubbles and the avatars */
+body.bill-lab aside .coach-bubble,
+body.bill-lab aside .user-bubble,
+body.bill-lab aside .coach-avatar { box-shadow: none; }
+
+/* Story footer and chat input: normal (not upper case) button text */
+body.bill-lab main .story-footer,
+body.bill-lab aside form { border-top: 1px solid var(--studio-line); }
+body.bill-lab main .story-footer button,
+body.bill-lab aside form button { text-transform: none; }
+
+/* Mock / Gemini switch and the feedback banner */
+body.bill-lab [aria-label="AI mode"] button { font-weight: 600; }
+body.bill-lab [aria-label="AI mode"] button[aria-checked="true"] { box-shadow: 0 1px 3px #34484220; }
+body.bill-lab aside [role="status"] { border-width: 0 0 0 2px; border-radius: 5px; }
+
+/* Phones: the panels are stacked, so no line between them */
+@media (max-width:767px) {
+  body.bill-lab main { border-right: 0; }
+}

@@ -1,0 +1,63 @@
+# SRL Financial Literacy Coach
+
+A web app that teaches financial literacy through interactive stories and an AI study coach, built as a school project. It is based on self-regulated learning (SRL): the coach helps learners reason for themselves instead of giving them the answer. The screen is split in two:
+
+- **Left:** an interactive story where Alex and Sam talk about loans and credit cards, with clickable key terms and short quizzes.
+- **Right:** Bo, an AI study coach (Google Gemini) that asks questions instead of giving answers, rates the learner's questions and tracks which terms they have mastered.
+
+The coach follows the three phases of SRL: forethought, performance and self-reflection.
+
+Built with React, Vite and Tailwind CSS. The only server code is one small function, [`api/coach.js`](api/coach.js), that keeps the Gemini API key out of the browser.
+
+## Running the app
+
+```bash
+npm install
+npm run dev
+```
+
+To use Gemini, copy `.env.example` to `.env` and set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`). The key is only read on the server: the browser sends its requests to `/api/coach`, which adds the key and forwards them to Gemini. `npm run dev` serves `/api/coach` itself, so no separate server is needed. Never name the key `VITE_GEMINI_API_KEY`, because Vite puts every `VITE_` variable in the browser bundle.
+
+Without a key the coach runs in mock mode, which uses simple rule-based replies. The chat header has a toggle to switch between mock and Gemini. If Gemini is busy (HTTP 500/503) or hits its per-minute limit (429), the request is tried once more after a short wait (5 seconds, or the delay Gemini asks for, up to 20 seconds). If it still fails, or the daily quota is used up, the app falls back to a mock reply and shows the reason in the chat.
+
+## How it works
+
+- The story is shown one step at a time with **Continue**. **Back** goes to earlier steps (earlier quizzes can only be looked at), and **Story so far** shows everything read so far.
+- Some steps have a bill or document to play with (turn it over, tap a line, move a slider). Each finding adds a question from Bo to the chat without calling the AI, and is saved in the log.
+- The concept badges and the question guide open from the tool row at the top. **Quick guide** opens a short practice ticket; it opens by itself on the first visit.
+- At a quiz, Continue is locked. The app does not say whether the answer is right; the coach asks the learner to explain their choice, and Continue unlocks after that.
+- Key terms go from grey (not explored) to yellow (explored) to green (mastered).
+- Each message is rated as level 1 (asking for the answer), 2 (exploring a concept) or 3 (reasoning with the story's numbers).
+- **Export Log (JSON)** downloads the session (messages, levels, quiz attempts, concept status).
+
+## Content
+
+All modules, key terms, dialogue, quizzes, the opening slip and the bill activities are in [`src/data/modules.js`](src/data/modules.js). The format is described at the top of that file. In development, mistakes in the file are logged as console warnings.
+
+## Structure
+
+```text
+api/
+└── coach.js                  server function: adds the API key, forwards to Gemini
+src/
+├── data/
+│   ├── modules.js            learning content
+│   └── validateModules.js    checks modules.js in development
+├── services/
+│   └── aiCoach.js            Gemini request, system prompt, mock mode
+├── utils/
+│   ├── learningProfile.js    summary of the learner's question levels
+│   └── activityText.js       texts of the slider activities
+├── components/
+│   ├── TopDashboard.jsx      module tabs, tool row, concept badges
+│   ├── LearningGuide.jsx     the three question levels
+│   ├── StoryPanel.jsx        story, quizzes, Back/Continue, module summary
+│   ├── BillActivity.jsx      bills and documents to play with
+│   ├── QuickGuideModal.jsx   practice ticket shown on the first visit
+│   ├── LearningCurve.jsx     chart in the module summary
+│   ├── ChatPanel.jsx         chat with Bo and log export
+│   └── CharacterAvatar.jsx   SVG avatars
+├── assets/                   pictures (Bo, phone, card)
+├── styles/                   the visual design, imported by index.css
+└── App.jsx                   shared state
+```

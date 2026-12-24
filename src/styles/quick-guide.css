@@ -1,0 +1,143 @@
+/* The Quick guide (QuickGuideModal.jsx): a practice ticket in a pop-up window, not part of the lesson */
+
+/* "Quick guide" link at the end of the tool row */
+body.bill-lab #bo-guide-open {
+  appearance: none; margin-left: auto; padding: 3px 4px; min-height: 28px;
+  color: #355b53; background: transparent; border: 0; border-radius: 4px;
+  font: 600 12px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  text-decoration: underline; text-decoration-color: #9eb4ab; text-underline-offset: 3px;
+  cursor: pointer;
+}
+body.bill-lab #bo-guide-open:hover { color: #173c34; text-decoration-color: currentColor; }
+/* While the guide is open the page behind it can't scroll (QuickGuideModal.jsx sets --bo-guide-scroll-top) */
+html:has(#bo-quick-guide[open]) { overflow: hidden; }
+body:has(#bo-quick-guide[open]) {
+  position: fixed; inset-inline: 0; top: var(--bo-guide-scroll-top,0px); width: 100%;
+}
+/* The window and its top bar */
+#bo-quick-guide {
+  position: fixed; inset: 0; margin: auto; padding: 0;
+  width: min(700px, calc(100vw - 32px)); max-width: none;
+  max-height: calc(100dvh - 28px); overflow: auto; overscroll-behavior: contain;
+  box-sizing: border-box; border: 1px solid #d5e0dc; border-radius: 23px;
+  background: #fcfcf8; color: #243f3b;
+  box-shadow: 0 24px 80px #17372b3d;
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+#bo-quick-guide::backdrop { background: #18333061; backdrop-filter: blur(4px); }
+#bo-quick-guide :is(h2,p) { margin: 0; }
+#bo-quick-guide button { cursor: pointer; }
+#bo-quick-guide button:focus-visible { outline: 3px solid #477f9f; outline-offset: 3px; }
+.bo-guide-bar {
+  display: flex; padding: 16px 25px 11px; justify-content: space-between;
+  align-items: center; gap: 12px; color: #43615a; border-bottom: 1px solid #dfe7df;
+  font-size: 13px; font-weight: 650;
+}
+.bo-guide-skip, .bo-guide-turn-back {
+  appearance: none; border: 0; border-radius: 5px;
+  color: #405c53; background: transparent; font-size: 13px; font-weight: 550;
+  padding: 5px 2px; min-height: 30px;
+}
+.bo-guide-skip:hover, .bo-guide-turn-back:hover { color: #193e36; text-decoration: underline; text-underline-offset: 3px; }
+/* Left: title, Bo's question and Bo's picture (cheering at the end). Right: the ticket on a dotted desk */
+.bo-guide-stage {
+  display: grid; grid-template-columns: minmax(0, .94fr) minmax(0,1.06fr);
+  gap: clamp(14px, 2.4vw, 31px); padding: 27px 25px 26px 31px;
+  align-items: stretch;
+}
+.bo-guide-copy { position: relative; display: flex; flex-direction: column; min-width: 0; }
+#bo-guide-title {
+  color: #193c39; font: 500 clamp(31px,3.8vw,46px)/.99 Georgia, "Times New Roman",serif;
+  letter-spacing: -.055em; text-wrap: balance; max-width: 10em;
+}
+#bo-quick-guide #bo-guide-prompt { margin-top: 13px; color: #38524b; max-width: 28ch; font-size: clamp(15px,1.3vw,17px); line-height: 1.43; }
+.bo-guide-fox {
+  display: block; min-height: 88px; height: 126px; width: min(142px, 55%); margin-top: auto;
+  background: var(--bo-guide-offer,var(--bo-portrait)) no-repeat center bottom / contain;
+  transform-origin: 50% 80%;
+}
+.bo-guide[data-stage="fee"] .bo-guide-fox { background-image: var(--bo-guide-cheer,var(--bo-portrait)); }
+.bo-guide-desk {
+  display: grid; align-items: center; justify-items: center; position: relative;
+  min-height: 244px; min-width: 0; padding: 26px 15px; border-radius: 15px; isolation: isolate;
+  background: #d6e5e0; color: #28403a;
+  background-image: radial-gradient(#4c736922 .8px, transparent .9px);
+  background-size: 7px 7px;
+}
+.bo-guide-sheet { width: min(222px, 96%); position: relative; }
+.bo-guide-sheet::before {
+  content: ""; position: absolute; inset: 3px 2px 0; transform: rotate(4deg);
+  background: #c6d6c9; border: 1px solid #afc2b8; border-radius: 4px; z-index: -1;
+}
+/* The ticket: front shows the total, back shows the seat and the booking fee */
+.bo-guide-ticket {
+  --ticket: #fffdfa; display: flex; flex-direction: column; align-items: stretch; position: relative;
+  width: 100%; margin: 0; min-height: 193px; color: #22453b; border: 1px solid #aebfb4;
+  border-radius: 6px; background: var(--ticket); text-align: left;
+  box-shadow: 1px 5px 10px -5px #1c362942; transform: rotate(-3deg);
+}
+.bo-guide-front { padding: 16px 18px 0; transition: transform 160ms ease, box-shadow 160ms ease; }
+.bo-guide-front:hover { transform: translateY(-2px) rotate(-1deg); box-shadow: 0 8px 17px -8px #18352865; }
+.bo-guide-ticket-name {
+  display: block; color: #39574d; font: 650 12px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; letter-spacing: .015em;
+}
+.bo-guide-total-label { margin-top: 19px; color: #53665b; font-size: 12px; line-height: 1.2; }
+.bo-guide-price {
+  color: #254b3e; display: block;
+  font: 500 clamp(43px,4.8vw,61px)/.98 Georgia,serif; letter-spacing: -.06em; margin: 1px 0 13px;
+}
+.bo-guide-flip {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  margin: auto -18px 0; border-top: 1.5px dashed #91a696; padding: 8px 18px; color: #275b49;
+  font-size: 14px; font-weight: 650;
+}
+.bo-guide-flip span { font-size: 20px; font-weight: 400; line-height: 1; }
+.bo-guide-back { padding: 15px 13px 4px; }
+.bo-guide-items { display: grid; gap: 4px; margin: 10px 0 4px; }
+.bo-guide-items button { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 9px;
+  min-height: 36px; border: 1px solid #bac9be; border-radius: 6px; background: #f8faf5; color: #25473a;
+  font-size: 14px; text-align: left; }
+.bo-guide-items button:hover { border-color: #648576; background: #eef4ed; }
+.bo-guide-items [aria-pressed="true"] { border-color: #34715d; background: #e2eee4; color: #224e3b; box-shadow: inset 0 0 0 1px #34715d; }
+.bo-guide-turn-back { align-self: stretch; text-align: right; border-top: 1px dashed #a3b6aa; border-radius: 0; margin-top: auto; }
+.bo-guide-turn-back span { padding-left: 4px; }
+/* Last stage: "Start lesson" / "Back to lesson" */
+.bo-guide-finish { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin: 0 25px; padding: 13px 0 16px; border-top: 1px solid #d7e1d8; }
+.bo-guide-finish p { max-width: 36ch; font-size: 14px; line-height: 1.4; color: #415b50; }
+.bo-guide-start { min-height: 40px; padding: 8px 17px; border: 0; border-radius: 99px; white-space: nowrap;
+  color: #fff; background: #2f5c50; font-size: 14px; font-weight: 640; }
+.bo-guide-start:hover { background: #20483e; }
+/* The ticket swings a little when it is turned */
+@keyframes bo-guide-flip-in {
+  from { transform: perspective(580px) rotateY(-27deg) rotate(-1deg); }
+  to { transform: perspective(580px) rotateY(0) rotate(-3deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bo-guide-back:not([hidden]) { animation: bo-guide-flip-in 230ms ease-out; }
+  .bo-guide-front { animation: bo-guide-flip-in 210ms ease-out; }
+}
+/* Phones: one column, Bo's picture moves next to the title */
+@media (max-width: 570px) {
+  #bo-quick-guide { width: min(390px, calc(100vw - 20px)); border-radius: 17px; max-height: calc(100dvh - 18px); }
+  .bo-guide-bar { padding: 5px 16px; }
+  .bo-guide-stage { grid-template-columns: 1fr; gap: 10px; padding: 12px 15px 14px; }
+  .bo-guide-copy { min-height: 86px; padding-right: 66px; justify-content: center; }
+  #bo-guide-title { font-size: 30px; }
+  #bo-quick-guide #bo-guide-prompt { font-size: 14px; line-height: 1.31; margin-top: 6px; max-width: none; }
+  .bo-guide-fox { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 64px; height: 80px; min-height: 0; }
+  .bo-guide-desk { min-height: 166px; padding: 14px 12px; }
+  .bo-guide-sheet { width: min(205px, 93%); }
+  .bo-guide-ticket { min-height: 146px; }
+  .bo-guide-front { padding-top: 10px; }
+  .bo-guide-total-label { margin-top: 10px; }
+  .bo-guide-price { font-size: 42px; margin-bottom: 7px; }
+  .bo-guide-flip { padding-block: 6px; }
+  .bo-guide-back { padding: 10px 11px 3px; }
+  .bo-guide-items { margin: 7px 0 4px; gap: 3px; }
+  .bo-guide-items button { min-height: 32px; padding-block: 5px; }
+  .bo-guide-turn-back { min-height: 27px; padding: 4px 2px 2px; }
+  .bo-guide-finish { gap: 11px; margin: 0 15px; padding: 9px 0 12px; }
+  .bo-guide-finish p { font-size: 12px; }
+  .bo-guide-start { padding-inline: 12px; }
+}

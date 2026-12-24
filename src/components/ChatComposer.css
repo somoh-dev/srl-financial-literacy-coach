@@ -1,0 +1,42 @@
+.coach-draft {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.coach-draft-size,
+.coach-draft-input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: .55em .85em;
+  border: 1px solid transparent;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.coach-draft-size {
+  visibility: hidden;
+  min-height: 2.7em;
+  max-height: min(10em, 32dvh);
+  overflow: hidden;
+}
+
+.coach-draft-input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  resize: none;
+  overflow-y: auto;
+  border-color: #b9c9c0;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.coach-draft-input::placeholder { color: #64746b; }
+.coach-draft-input:focus-visible { outline: 2px solid #477984; outline-offset: 0; }
