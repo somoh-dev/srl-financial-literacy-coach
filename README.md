@@ -1,6 +1,8 @@
-# SRL Financial Literacy Coach
+# Money Stories · The Bill Lab
 
-A web app that teaches financial literacy through interactive stories and an AI study coach, built as a school project. It is based on self-regulated learning (SRL): the coach helps learners reason for themselves instead of giving them the answer. The screen is split in two:
+![A story step with an interactive phone bill on the left and the chat with Bo on the right](docs/screenshots/story.png)
+
+**Money Stories · The Bill Lab** is a web app that teaches financial literacy through interactive stories and an AI study coach, built as a school project. It is based on self-regulated learning (SRL): the coach helps learners reason for themselves instead of giving them the answer. The screen is split in two:
 
 - **Left:** an interactive story where Alex and Sam talk about loans and credit cards, with clickable key terms and short quizzes.
 - **Right:** Bo, an AI study coach (Google Gemini) that asks questions instead of giving answers, rates the learner's questions and tracks which terms they have mastered.
@@ -8,6 +10,18 @@ A web app that teaches financial literacy through interactive stories and an AI 
 The coach follows the three phases of SRL: forethought, performance and self-reflection.
 
 Built with React, Vite and Tailwind CSS. The only server code is one small function, [`api/coach.js`](api/coach.js), that keeps the Gemini API key out of the browser.
+
+## Screenshots
+
+| Quick guide on the first visit | Quiz with reflection |
+|:---:|:---:|
+| ![Practice ticket with Bo the fox](docs/screenshots/quick-guide.png) | ![A quiz where the learner explains the choice to Bo](docs/screenshots/quiz.png) |
+
+**Module summary with learning curve**
+
+![Summary with mastered terms, quiz results and learning curve](docs/screenshots/summary.png)
+
+The screenshots show mock mode.
 
 ## Running the app
 
@@ -77,6 +91,6 @@ src/
 │   ├── ChatPanel.jsx         chat with Bo and log export
 │   └── CharacterAvatar.jsx   SVG avatars
 ├── assets/                   pictures (Bo, phone, card)
-├── styles/                   the visual design, imported by index.css
+├── styles/                   the Bill Lab design, imported by index.css
 └── App.jsx                   shared state
 ```

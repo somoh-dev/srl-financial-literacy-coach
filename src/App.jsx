@@ -15,7 +15,7 @@ const COMPLETION_PROMPT =
   "You've reached the end of the story! Take a moment to look back: what's one thing you understand better now than when you started, and which term still feels a bit fuzzy?";
 
 // Set to "seen" once the learner has closed the Quick guide, so it only opens by itself on the first visit
-const QUICK_GUIDE_STORAGE_KEY = "srl-coach.quick-guide.v1";
+const QUICK_GUIDE_STORAGE_KEY = "money-stories.quick-guide.v1";
 
 // True if the Quick guide was already closed once in this browser
 function hasSeenQuickGuide() {

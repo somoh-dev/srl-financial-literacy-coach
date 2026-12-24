@@ -1,5 +1,5 @@
 /*
-  Main layout of the visual design, on top of polish.css: the tool row, the
+  Main layout of the Bill Lab design, on top of polish.css: the tool row, the
   step heading with its picture, the opening slip, one step at a time with
   "Story so far", the quiz, the footer and the chat with Bo.
   StoryPanel.jsx puts data-scene ("dialogue", "quiz" or "complete"), data-art,

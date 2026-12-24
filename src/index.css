@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  The visual design. These files are not in a Tailwind layer, so they win
+  The Bill Lab design. These files are not in a Tailwind layer, so they win
   over Tailwind's utility classes. The order matters: later files build on
   the earlier ones.
 */

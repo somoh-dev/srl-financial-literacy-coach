@@ -1,5 +1,5 @@
 /*
-  First layer of the visual design: softer colors and thinner lines for the
+  First layer of the Bill Lab design: softer colors and thinner lines for the
   header panels, the question guide and the chat. focus.css is loaded after
   this file and changes most of the layout, so a rule that is set again there
   is not repeated here. Everything is limited to body.bill-lab (see index.html).
