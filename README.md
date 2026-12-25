@@ -28,7 +28,7 @@ The screenshots show mock mode.
 Requires [Node.js](https://nodejs.org) 22.13 or later.
 
 ```bash
-git clone https://github.com/sdi-token/srl-financial-literacy-coach.git
+git clone https://github.com/somoh-dev/srl-financial-literacy-coach.git
 cd srl-financial-literacy-coach
 npm install
 npm run dev
